@@ -11,6 +11,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Productos - Solar Solutions Sonsonate</title>
+    <meta name="description" content="Paneles solares, inversores híbridos, baterías de litio, controladores de carga y conectores MC4 en Sonsonate, El Salvador. Consulta especificaciones y solicita cotización.">
+    <link rel="canonical" href="https://solsonate.store/products.html">
     <link rel="icon" type="image/webp" href="images/favicon.webp">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" media="all" onload="this.media='all'">
     <link rel="stylesheet" href="styles.css">
@@ -1306,7 +1308,7 @@
         }
 
         function getSavedLang() {
-            return localStorage.getItem('selectedLang') || (document.getElementById('language-switcher') ? document.getElementById('language-switcher').value : 'en');
+            return localStorage.getItem('site-lang') || (document.getElementById('language-switcher') ? document.getElementById('language-switcher').value : 'en');
         }
 
         document.addEventListener('DOMContentLoaded', function() {
@@ -1350,7 +1352,7 @@
 
             // also respond to storage events (other tab)
             window.addEventListener('storage', function(e){
-                if (e.key === 'selectedLang') {
+                if (e.key === 'site-lang') {
                     updateAllDescriptions(e.newValue || 'en');
                 }
             });
