@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Calculadora Solar</title>
+  <title>Calculadora Solar El Salvador | Solar Solutions Sonsonate</title>
+  <meta name="description" content="Calcula gratis cuánto cuesta un sistema solar en El Salvador según tu consumo en kWh. Estima inversión, ahorro anual y retorno de la inversión.">
+  <link rel="canonical" href="https://solsonate.store/calculadora-solar.html">
+  <link rel="icon" type="image/webp" href="images/favicon.webp">
+  <script>if (window.self !== window.top) document.documentElement.classList.add('embedded');</script>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -26,7 +30,7 @@
       text-align: center;
       border-bottom: 1px solid #eee;
     }
-    .header h2 { margin: 0; font-size: 1.8em; color: #004080; }
+    .header h1 { margin: 0; font-size: 1.8em; color: #004080; }
     .header p  { margin: 10px 0 0; color: #555; font-size: 0.95em; }
 
     .main-content {
@@ -118,6 +122,11 @@
       /* allow container to shrink, avoid forcing extra height */
       .widget-container { width: 100%; max-width: 390px; margin: 0 auto; }
     }
+        .embedded .standalone-only { display: none; }
+    .standalone-only { max-width: 900px; margin: 24px auto; padding: 0 20px 24px; color: #333; line-height: 1.6; }
+    .standalone-only h2 { color: #004080; font-size: 1.25em; margin: 24px 0 8px; }
+    .standalone-only a { color: #004080; }
+    .standalone-links { text-align: center; margin-top: 24px; }
   </style>
 </head>
 <body>
@@ -125,7 +134,7 @@
 <div class="widget-container">
 
   <div class="header">
-    <h2>Calculadora Solar</h2>
+    <h1>Calculadora Solar</h1>
     <p>Este es solo un cálculo aproximado para ayudarte a hacerte una idea.<br>No representa un presupuesto ni compromiso por nuestra parte.</p>
   </div>
 
@@ -165,19 +174,19 @@
 
       <div class="result-item">
         <h3>Inversión Total Estimada</h3>
-        <div class="result-value" id="inversion">$1,250</div>
+        <div class="result-value" id="inversion">$1,350</div>
         <div class="small">Estimated expense for the solar panel system</div>
       </div>
 
       <div class="result-item">
         <h3>Ahorro anual estimado</h3>
-        <div class="result-value" id="ahorro">$156</div>
+        <div class="result-value" id="ahorro">$348</div>
         <div class="small">Estimated Annual Savings</div>
       </div>
 
       <div class="result-item">
         <h3>Período de recuperación de la inversión</h3>
-        <div class="result-value" id="payback">8.0 años</div>
+        <div class="result-value" id="payback">3.9 años</div>
         <div class="small">Payback Period</div>
       </div>
 
@@ -226,7 +235,7 @@ function calculate() {
 
   const ahorroAnual = Math.round(consumo * 12 * tarifa * 100) / 100;
   const base = consumo / 30 / horas_sol / 0.7;
-  const kw = Math.floor(base);
+  const kw = Math.ceil(base);
 
   let inversion = 0;
   if (consumo > 900) {
@@ -255,6 +264,12 @@ function calculate() {
 calculate();
 document.querySelectorAll('input').forEach((el) => el.addEventListener('input', calculate));
 </script>
-
+<section class="standalone-only">
+  <h2>¿Cómo funciona la calculadora solar?</h2>
+  <p>Ingresa tu consumo mensual en kWh (lo encuentras en tu recibo de electricidad), las horas de sol promedio de tu zona y lo que pagas por cada kWh. La calculadora estima el tamaño del sistema fotovoltaico que necesitarías, la inversión aproximada, tu ahorro anual en la factura y en cuántos años recuperarías lo invertido.</p>
+  <h2>Un cálculo de referencia, no un presupuesto</h2>
+  <p>Los resultados son aproximados. El costo real depende de tu techo, la orientación, el sombreado y los equipos que elijas. Si quieres una cotización exacta para tu casa o negocio, solicita una visita gratuita o pásate por nuestra tienda frente a Metrocentro, en Sonsonate.</p>
+  <p class="standalone-links"><a href="index.html#contact">Solicitar cotización</a> · <a href="products.html">Ver productos</a> · <a href="index.html">Inicio</a></p>
+</section>
 </body>
 </html>
