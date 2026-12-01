@@ -295,6 +295,86 @@ function toggleFaq(btn) {
 }
 </script>
 
+<section class="reviews-section" aria-labelledby="reviews-title">
+    <h2 id="reviews-title" data-en="What our customers say" data-es="Lo que dicen nuestros clientes">Lo que dicen nuestros clientes</h2>
+    <p class="reviews-note" data-en="Reviews were written in Spanish and are translated here." data-es=""></p>
+    <div class="reviews-carousel">
+        <button class="reviews-arrow" type="button" aria-label="Anterior / Previous" onclick="scrollReviews(-1)">&#8249;</button>
+        <div class="reviews-track" id="reviews-track" tabindex="0" role="region" aria-label="Reseñas de Google / Google reviews">
+
+            <figure class="review-card">
+                <div class="review-stars" role="img" aria-label="5 / 5">★★★★★</div>
+                <blockquote>
+                    <p data-en="Excellent service" data-es="Exelente servicio">Exelente servicio</p>
+                </blockquote>
+                <figcaption>Enrique C.</figcaption>
+            </figure>
+
+            <figure class="review-card">
+                <div class="review-stars" role="img" aria-label="5 / 5">★★★★★</div>
+                <blockquote>
+                    <p data-en="Excellent work, I recommend them." data-es="Excelente trabajo lo recomiendo">Excelente trabajo lo recomiendo</p>
+                </blockquote>
+                <figcaption>Feliciano L.</figcaption>
+            </figure>
+
+            <figure class="review-card">
+                <div class="review-stars" role="img" aria-label="5 / 5">★★★★★</div>
+                <blockquote>
+                    <p data-en="As a customer, anywhere you go you expect courtesy and efficiency. I give them 5 stars for what I received. Thank you." data-es="Bueno como cliente en cualquier lugar uno espera cortecia eficiencia yo le doy 5 estrellas por lo recibido gracias .">Bueno como cliente en cualquier lugar uno espera cortecia eficiencia yo le doy 5 estrellas por lo recibido gracias .</p>
+                </blockquote>
+                <figcaption>Sayda C.</figcaption>
+            </figure>
+
+            <figure class="review-card">
+                <div class="review-stars" role="img" aria-label="5 / 5">★★★★★</div>
+                <blockquote>
+                    <p data-en="They do very good work and are detail-oriented, leaving everything in excellent condition. I can vouch that they work very well. I recommend them." data-es="Hacen muy bien el trabajo y son detallista para dejar en excelente trabajo Ami me costa q trabanja muy bien lo recomiendo">Hacen muy bien el trabajo y son detallista para dejar en excelente trabajo Ami me costa q trabanja muy bien lo recomiendo</p>
+                </blockquote>
+                <figcaption>Gregorio M.</figcaption>
+            </figure>
+
+            <figure class="review-card">
+                <div class="review-stars" role="img" aria-label="5 / 5">★★★★★</div>
+                <blockquote>
+                    <p data-en="Great service. Recommended." data-es="gran servicio. recomendado">gran servicio. recomendado</p>
+                </blockquote>
+                <figcaption>David D.</figcaption>
+            </figure>
+
+            <figure class="review-card">
+                <div class="review-stars" role="img" aria-label="5 / 5">★★★★★</div>
+                <blockquote>
+                    <p data-en="Excellent service and products …" data-es="Excelente servicio y productos …">Excelente servicio y productos …</p>
+                </blockquote>
+                <figcaption>Roy E.</figcaption>
+            </figure>
+
+            <figure class="review-card">
+                <div class="review-stars" role="img" aria-label="5 / 5">★★★★★</div>
+                <blockquote>
+                    <p data-en="Very nice place, everything for PV systems ... And excellent staff who know what they're doing 😎 100% recommended…" data-es="Muy bonito lugar todo para sistema FV ... Y un exelente personal que sabe lo que hacen 😎 recomendado 100%…">Muy bonito lugar todo para sistema FV ... Y un exelente personal que sabe lo que hacen 😎 recomendado 100%…</p>
+                </blockquote>
+                <figcaption>Danilo A.</figcaption>
+            </figure>
+
+        </div>
+        <button class="reviews-arrow" type="button" aria-label="Siguiente / Next" onclick="scrollReviews(1)">&#8250;</button>
+    </div>
+    <p class="reviews-cta"><a class="contact-btn" href="https://www.google.com/maps?cid=7923072082792623291" target="_blank" rel="noopener noreferrer" data-en="See all reviews on Google" data-es="Ver todas las reseñas en Google">Ver todas las reseñas en Google</a></p>
+</section>
+
+<script>
+function scrollReviews(dir) {
+  const track = document.getElementById('reviews-track');
+  if (!track) return;
+  const card = track.querySelector('.review-card');
+  const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  track.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
+}
+</script>
+
 <footer>
     <div class="footer-top">
         <div id="contact" class="contact">
